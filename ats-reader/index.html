@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATS Reader</title>
+<meta name="description" content="ATS Reader : simulateur de logiciel de tri de CV (ATS) : texte extrait, fiche candidat, score, mots-clés d'une offre et comparaison avec un profil LinkedIn. Tout est analysé dans le navigateur.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<nav class="top" aria-label="Navigation principale">
+ <div class="wrap">
+  <a class="brand" href="#accueil" aria-label="ATS Reader, accueil">ATS<span class="vf"><b>reader</b></span></a>
+  <div class="links">
+   <a href="#analyse">Analyse</a><a href="#fiche-candidat">Fiche</a><a href="#mots-cles">Mots-clés</a><a href="#linkedin">LinkedIn</a><a href="#texte-brut">Texte brut</a><a href="#conseils">Conseils</a>
+  </div>
+ </div>
+</nav>
+
+<header class="band" id="accueil">
+ <div class="wrap hero">
+  <div>
+   <p class="kicker">Simulateur de tri de CV</p>
+   <h1>Ton CV, lu comme un robot le lit.</h1>
+   <p class="lead">Les logiciels de tri de candidatures (ATS) lisent ton CV avant un humain. Dépose ton CV : le site te montre le texte qu'ils en tirent, les champs qu'ils remplissent, ta correspondance avec une offre, et compare le tout à ton profil LinkedIn.</p>
+   <div class="row">
+    <label class="btn main" for="file">Choisir mon CV</label>
+    <button id="demo" type="button">Voir un exemple</button>
+   </div>
+   <p class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Tout est analysé dans ton navigateur : ton CV n'est envoyé nulle part.</p>
+  </div>
+  <div>
+   <label class="drop" for="file" tabindex="0" id="dropzone">
+    <svg class="sheet" viewBox="0 0 160 210" aria-hidden="true">
+     <rect x="12" y="12" width="140" height="190" fill="#121212"/>
+     <rect x="4" y="4" width="140" height="190" fill="#fff" stroke="#121212" stroke-width="1.5"/>
+     <rect x="16" y="18" width="78" height="10" fill="#121212"/><rect x="16" y="33" width="56" height="4" fill="#b8b8b2"/>
+     <rect x="16" y="43" width="44" height="6" fill="#cfe0ff"/><rect x="64" y="43" width="34" height="6" fill="#cfe0ff"/>
+     <rect x="15" y="60" width="38" height="8" fill="none" stroke="#121212" stroke-width="1.5"/>
+     <rect x="16" y="74" width="110" height="4" fill="#b8b8b2"/><rect x="16" y="82" width="90" height="4" fill="#b8b8b2"/>
+     <rect x="15" y="96" width="32" height="8" fill="none" stroke="#121212" stroke-width="1.5"/>
+     <rect x="16" y="110" width="30" height="6" fill="#ffe14d"/><rect x="50" y="111" width="40" height="4" fill="#b8b8b2"/><rect x="94" y="110" width="26" height="6" fill="#ffe14d"/>
+     <rect x="16" y="120" width="96" height="4" fill="#b8b8b2"/>
+     <rect x="15" y="134" width="46" height="8" fill="none" stroke="#121212" stroke-width="1.5"/>
+     <rect x="16" y="148" width="26" height="6" fill="#ffe14d"/><rect x="46" y="148" width="22" height="6" fill="#ffe14d"/><rect x="72" y="148" width="20" height="6" fill="#ffe14d"/><rect x="96" y="149" width="30" height="4" fill="#b8b8b2"/>
+     <rect x="16" y="166" width="40" height="4" fill="#d8d8d3"/><rect x="16" y="174" width="70" height="4" fill="#d8d8d3"/>
+     <g class="scan"><rect x="0" y="14" width="160" height="12" fill="#ffe14d" opacity=".45"/><rect x="0" y="25" width="160" height="2" fill="#121212"/></g>
+    </svg>
+    <div><strong>Dépose ton CV ici</strong><span>ou clique pour choisir un PDF ou un fichier Word (.docx)</span></div>
+   </label>
+   <input id="file" type="file" accept="application/pdf,.pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+   <span id="status" role="status"></span>
+   <details id="pastebox">
+    <summary>Pas de PDF ? Colle le texte de ton CV</summary>
+    <textarea id="paste" rows="7" placeholder="Colle ici le texte copié depuis ton CV…"></textarea>
+    <div class="row" style="margin-top:10px"><button id="go" type="button">Analyser ce texte</button></div>
+   </details>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="analyse">
+ <div class="wrap">
+  <div class="head"><h2>Le verdict du robot</h2><p class="lead">L'aperçu surligne ce que le robot a reconnu. À droite, le score et les points à corriger.</p></div>
+  <div class="grid">
+   <div>
+    <div class="paper" id="paper"></div>
+    <div class="legend"><span><i style="background:#ffe14d"></i>Compétence ou mot-clé</span><span><i style="background:#cfe0ff"></i>Coordonnée</span><span><i style="outline:2px solid currentColor;outline-offset:-2px"></i>Titre de section</span></div>
+    <p class="cap" id="cap"></p>
+   </div>
+   <div class="card">
+    <div class="score"><div class="num" id="score">0<small>/100</small></div><p id="verdict"></p></div>
+    <div class="bars" id="bars"></div>
+    <ul class="check" id="check"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="fiche-candidat">
+ <div class="wrap">
+  <div class="head"><h2>La fiche que le robot remplit</h2><p class="lead">Un ATS range ton CV dans des champs. Ce qu'il ne trouve pas ici, le recruteur ne le verra pas dans ses filtres.</p></div>
+  <table class="stack"><thead><tr><th>Champ</th><th>Ce que le robot a lu</th><th>Statut</th></tr></thead><tbody id="fiche"></tbody></table>
+ </div>
+</section>
+
+<section class="band alt" id="mots-cles">
+ <div class="wrap two">
+  <div>
+   <h2>Ta correspondance avec l'offre</h2>
+   <p class="lead">Colle les mots-clés d'une annonce, séparés par des virgules, ou pars d'un modèle.</p>
+   <div class="row" style="margin:14px 0 12px"><select id="preset" aria-label="Modèle d'offre"><option value="">Choisir un modèle d'offre</option><option value="dev">Stage développement logiciel</option><option value="esport">Stage esport / jeu vidéo</option><option value="data">Stage data</option></select></div>
+   <textarea id="kw" rows="3" aria-label="Mots-clés de l'offre"></textarea>
+  </div>
+  <div class="card">
+   <p class="label">Mots-clés retrouvés</p>
+   <div class="big" id="kwpct">0 %</div>
+   <p class="cap" id="kwcount"></p>
+   <p class="label" style="margin-top:20px">Présents dans le CV</p><div class="chips" id="found"></div>
+   <p class="label" style="margin-top:20px">Absents du CV</p><div class="chips" id="miss"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="linkedin">
+ <div class="wrap">
+  <div class="head"><h2>Ton CV et ton LinkedIn racontent-ils la même histoire ?</h2><p class="lead">Les recruteurs cherchent aussi sur LinkedIn, avec les mêmes mots-clés. Importe l'export PDF de ton profil : le site vérifie qu'il est complet et cohérent avec ton CV, puis te propose un titre et des compétences à ajouter.</p></div>
+  <div class="two">
+   <div>
+    <ol class="steps">
+     <li>Ouvre ton profil LinkedIn.</li>
+     <li>Sous ta photo, clique sur « Ressources » (ou « Plus »).</li>
+     <li>Choisis « Enregistrer au format PDF ».</li>
+     <li>Dépose le fichier téléchargé ci-dessous.</li>
+    </ol>
+    <a class="btn li" href="https://www.linkedin.com/in/me/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="currentColor"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7" stroke="#0a66c2" stroke-width="2.2" stroke-linecap="round"/></svg>Ouvrir mon profil LinkedIn</a>
+    <label class="drop mini" for="lifile" tabindex="0" id="lidrop"><div><strong>Déposer l'export LinkedIn</strong><span>fichier PDF « Profile.pdf »</span></div></label>
+    <input id="lifile" type="file" accept="application/pdf,.pdf">
+    <span id="listatus" class="cap" role="status" style="display:block;margin-top:10px"></span>
+    <details>
+     <summary>Ou coller le texte de ton profil</summary>
+     <textarea id="lipaste" rows="6" placeholder="Copie le texte de ta page de profil et colle-le ici…"></textarea>
+     <div class="row" style="margin-top:10px"><button id="ligo" type="button">Analyser ce profil</button></div>
+    </details>
+   </div>
+   <div class="card">
+    <div class="score"><div class="num linum" id="liscore">–</div><p id="liverdict"></p></div>
+    <ul class="check" id="licheck"></ul>
+   </div>
+  </div>
+  <div class="three">
+   <div><p class="label">Sur les deux</p><div class="chips" id="both"></div></div>
+   <div><p class="label">Sur ton CV, absents de LinkedIn</p><div class="chips" id="cvonly"></div></div>
+   <div><p class="label">Sur LinkedIn, absents du CV</p><div class="chips" id="lionly"></div></div>
+  </div>
+  <div class="card sugg">
+   <div class="two">
+    <div>
+     <p class="label">Titre LinkedIn proposé à partir de ton CV</p>
+     <p class="quote" id="headline"></p>
+     <p class="cap" id="hlcount"></p>
+     <button type="button" id="cphl">Copier le titre</button>
+    </div>
+    <div>
+     <p class="label">Compétences à ajouter sur LinkedIn</p>
+     <div class="chips" id="toadd"></div>
+     <div class="row" style="margin-top:14px"><button type="button" id="cpsk">Copier la liste</button></div>
+    </div>
+   </div>
+   <div id="aibox" hidden>
+    <div class="aihead"><div><p class="label">Rédaction avec Claude</p><p class="cap" style="margin:0">Claude rédige ton titre, ta section « Infos » et dix compétences à partir des faits de ton CV. Le texte de ton CV lui est envoyé pour cela.</p></div><button type="button" class="btn main" id="aibtn">Rédiger mon profil</button></div>
+    <div id="aiout"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="texte-brut">
+ <div class="wrap">
+  <div class="head"><h2>Le texte brut, tel que le robot le reçoit</h2><p class="lead">Beaucoup d'ATS lisent la page ligne par ligne, d'un bord à l'autre. Sur un CV en colonnes, le texte de la bande et celui de la colonne principale s'intercalent : chaque saut d'une colonne à l'autre est marqué en rouge.</p></div>
+  <div class="tabs"><button type="button" id="v-line" aria-pressed="true">Ligne par ligne</button><button type="button" id="v-stream" aria-pressed="false">Ordre du fichier</button><button type="button" id="copy">Copier le texte</button></div>
+  <div class="raw" id="raw"></div>
+ </div>
+</section>
+
+<section class="band" id="conseils">
+ <div class="wrap">
+  <div class="head"><h2>Six règles pour passer le filtre</h2><p class="lead">Ce que le robot sait lire, et ce qu'il rate le plus souvent.</p></div>
+  <ul class="tips">
+   <li><b>Du vrai texte, pas une image</b><span>Exporte en PDF standard et vérifie que tu peux sélectionner le texte. Un CV scanné ou en image est vide pour un robot.</span></li>
+   <li><b>Des titres classiques</b><span>« Formation », « Expériences », « Compétences », « Langues ». Un titre créatif comme « Mon parcours » n'est pas reconnu.</span></li>
+   <li><b>Une lecture de haut en bas</b><span>Mets nom, objectif et coordonnées dans un en-tête pleine largeur. Une bande latérale peut être lue en désordre.</span></li>
+   <li><b>Des niveaux écrits</b><span>« Anglais : B2 » plutôt qu'une barre ou des étoiles : un dessin ne contient aucun texte à lire.</span></li>
+   <li><b>Les mots de l'annonce</b><span>Reprends les termes exacts de l'offre quand ils sont vrais pour toi, dans tes compétences et tes projets.</span></li>
+   <li><b>Zéro faute sur les mots-clés</b><span>« HTLM » ou « Javascipt » ne correspondent à rien : le robot ne devine pas.</span></li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <a class="brand" href="#accueil" aria-label="ATS Reader, accueil">ATS<span class="vf"><b>reader</b></span></a>
+  <p style="margin:0">Simulation simplifiée : les vrais ATS (Workday, Taleo, Greenhouse…) ont chacun leurs règles, et beaucoup de recruteurs lisent aussi les CV à la main. Le score sert à repérer ce qu'un robot rate, pas à prédire une réponse.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
