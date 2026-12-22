@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-for (const f of ['texte', 'dictionnaires', 'lecture', 'analyse', 'linkedin']) require('../assets/js/' + f + '.js');
+for (const f of ['texte', 'dictionnaires', 'lecture', 'moteur', 'linkedin']) require('../assets/js/' + f + '.js');
 const { ATS } = globalThis;
 const lire = (t, o = {}) => ATS.analyser(ATS.depuisTexte(t), { ...o, motsCles: ATS.motsCles(o.cles ?? '') });
 const noms = f => f.competences.map(c => c.nom);

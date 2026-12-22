@@ -4,7 +4,7 @@
   "private": true,
   "description": "Simulateur de logiciel de tri de CV (ATS), dans le navigateur",
   "scripts": {
-    "test": "node --test tests/analyse.test.js",
+    "test": "node --test tests/moteur.test.js",
     "start": "npx --yes serve ."
   }
 }

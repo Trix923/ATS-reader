@@ -46,13 +46,15 @@ ATS-reader/
 │       ├── texte.js         outils : accents, limites de mots, distance entre deux mots
 │       ├── dictionnaires.js titres de section, métiers, compétences, langues, fautes
 │       ├── lecture.js       PDF, Word et texte ; colonnes et ordre de lecture
-│       ├── analyse.js       champs, mots-clés, note et conseils
+│       ├── moteur.js        champs, mots-clés, note et conseils
 │       ├── linkedin.js      comparaison avec le profil LinkedIn
 │       ├── exemples.js      CV fictifs
 │       └── interface.js     affichage et boutons
 └── tests/
-    └── analyse.test.js
+    └── moteur.test.js
 ```
+
+Le fichier d'analyse s'appelle `moteur.js` et pas `analyse.js` : la liste anti-pistage EasyPrivacy bloque tout fichier nommé `analyse.js`.
 
 Les fichiers partagent un objet global `ATS` au lieu de modules ES : la page fonctionne ainsi même ouverte directement depuis le disque.
 
@@ -74,7 +76,7 @@ npm test
 | Mots-clés de l'offre | 30 | un mot appuyé par une expérience, un projet ou une formation compte plus qu'un mot dans une liste |
 | Orthographe | 10 | 3 points perdus par faute repérée |
 
-Sans formation, expérience ni projet lisible, la note est limitée à 40. Ces poids sont un choix du projet, pas ceux d'un ATS réel ; ils se changent dans `ATS.noter` (`assets/js/analyse.js`).
+Sans formation, expérience ni projet lisible, la note est limitée à 40. Ces poids sont un choix du projet, pas ceux d'un ATS réel ; ils se changent dans `ATS.noter` (`assets/js/moteur.js`).
 
 ## Ajouter un métier
 

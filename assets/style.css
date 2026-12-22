@@ -127,7 +127,7 @@ td:last-child{width:8em}
 #aiout{display:grid;gap:16px;margin-top:16px}
 #aiout .box{background:var(--panel);border:1px solid var(--soft);padding:16px 18px}
 #aiout .box p{white-space:pre-wrap;margin:6px 0 10px;max-width:none}
-.err{color:var(--bad)}
+.err,#status.err{color:var(--bad);font-weight:600}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,2.4vw,28px);list-style:none;padding:0;margin:0}
 .tips li{border-top:3px solid var(--ink);padding-top:18px}
 .tips b{display:block;font-weight:900;font-size:21px;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}

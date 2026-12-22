@@ -1,6 +1,13 @@
 /* Liens entre la page et l'analyse. */
 (() => {
-  const ATS = globalThis.ATS, N = ATS.normaliser;
+  const ATS = globalThis.ATS || {}, N = ATS.normaliser;
+  // Un bloqueur de publicité ou une coupure réseau peut empêcher un fichier de se charger
+  if (['normaliser', 'METIERS', 'depuisTexte', 'analyser', 'comparerLinkedin', 'EXEMPLES'].some(k => !ATS[k])) {
+    const alerte = document.getElementById('status');
+    alerte.className = 'err'; alerte.setAttribute('role', 'alert');
+    alerte.textContent = "Le site ne s'est pas chargé en entier. Recharge la page ; si ça continue, désactive ton bloqueur de publicité pour ce site.";
+    return;
+  }
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CLASSE = { ok: 'ok', attention: 'warn', non: 'bad' };
