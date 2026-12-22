@@ -95,6 +95,10 @@ C'est une simulation simplifiée. Les vrais ATS (Workday, Taleo, Greenhouse…) 
 
 Le bouton « Rédiger mon profil avec Claude » n'apparaît que lorsque la page est ouverte comme artifact dans Claude : il est masqué dans cette version autonome.
 
+## Crédits
+
+Développé avec l'aide de [Claude](https://claude.com).
+
 ## Licence
 
 Projet sous [licence MIT](LICENSE) : tu peux le réutiliser et le modifier en gardant la mention de l'auteur.
