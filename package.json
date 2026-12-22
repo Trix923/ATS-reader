@@ -1,0 +1,10 @@
+{
+  "name": "ats-reader",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Simulateur de logiciel de tri de CV (ATS), dans le navigateur",
+  "scripts": {
+    "test": "node --test tests/analyse.test.js",
+    "start": "npx --yes serve ."
+  }
+}
