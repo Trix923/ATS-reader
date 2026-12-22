@@ -30,7 +30,7 @@
 
   ATS.METIERS = {
     informatique: {
-      nom: 'Informatique et développement', indices: 'informatique|developpeu(r|se)|logiciel|programmation|ingenieur logiciel|cybersecurite',
+      nom: 'Informatique', indices: 'informatique|developpeu(r|se)|logiciel|programmation|ingenieur logiciel|cybersecurite',
       offre: 'Python, Java, C++, SQL, Git, Linux, JavaScript, API, UML, tests, anglais, travail en équipe',
       competences: ['Python', ['Java', 'java(?!\\s?script)'], ['JavaScript', 'java\\s?script|js'], 'TypeScript', ['C', null, true], ['C++', 'c\\+\\+'], ['C#', 'c#'], 'SQL', ['PostgreSQL', 'postgres(ql)?'], 'MySQL', 'SQLite', 'MongoDB', 'PHP', ['HTML', 'html5?'], ['CSS', 'css3?'], 'Bootstrap', ['React', null, true], ['Angular', null, true], ['Vue.js', 'vue\\.?js'], ['Node.js', 'node\\.?js'], 'Git', 'GitHub', 'GitLab', 'Linux', 'Windows', 'UML', 'Tkinter', 'Pygame', 'Django', 'Flask', ['Spring', null, true], 'OpenGL', ['Unity', null, true], ['Unreal Engine', 'unreal( engine)?'], 'Docker', 'Kubernetes', ['API', 'apis?( rest)?'], ['Kotlin'], ['Scala', null, true], ['Rust', null, true], ['Go', 'golang'], 'Matlab', 'Arduino', ['VS Code', 'vs ?code|visual studio code'], 'pandas', 'NumPy', ['Power BI', 'power ?bi'], 'Figma', ['Algorithmique', 'algorithmique|algorithmie'], ['Développement web', 'developpement web'], ['Bases de données', 'bases? de donnees'], ['Agile', 'scrum|methodes? agiles?']]
     },
@@ -55,12 +55,12 @@
       competences: [['Service en salle', 'services? (en salle|a table|au plateau)'], ['Prise de commande', 'prises? (de|des) commandes?'], ['HACCP', "haccp|normes? d'hygiene"], ['Mise en place', 'mises? en place'], ['Encaissement', 'encaissements?|tenue de (la )?caisse'], ['Accueil client', 'accueil( et (service|conseil))?( des| de la)? client(s|ele)?'], ['Préparation culinaire', 'preparations? (culinaires?|des plats|froides?|chaudes?)|cuisson'], ['Dressage', 'dressage( des (assiettes|tables))?'], ['Plonge', 'plonge'], ['Réception', "reception(niste)? d'hotel|check-?in"], ['Gestion de stock', 'gestion (de|des|du) stocks?|inventaires?'], ['Bar', 'service au bar|cocktails?|latte art'], ['Room service', 'room service']]
     },
     gestion: {
-      nom: 'Comptabilité, finance et gestion', indices: 'comptab(le|ilite)|financ(e|ier|iere)|audit|controle de gestion|banque',
+      nom: 'Comptabilité et finance', indices: 'comptab(le|ilite)|financ(e|ier|iere)|audit|controle de gestion|banque',
       offre: 'comptabilité générale, Excel, saisie comptable, facturation, rapprochement bancaire, TVA, Sage, rigueur, bilan, anglais',
       competences: [['Comptabilité', 'comptabilite( generale| analytique| fournisseurs| clients)?'], ['Saisie comptable', 'saisies? comptables?|saisie (des|de) (factures|ecritures)'], ['Facturation', 'facturation'], ['Rapprochement bancaire', 'rapprochements? bancaires?'], ['TVA', 'tva|declarations? fiscales?'], ['Sage', null, true], ['Ciel', null, true], ['SAP', 'sap'], ['Bilan', 'bilans?( comptables?)?|liasse fiscale|cloture (mensuelle|annuelle)'], ['Contrôle de gestion', 'controle de gestion'], ['Analyse financière', 'analyses? financieres?'], ['Audit', 'audits?'], ['Trésorerie', 'tresorerie'], ['Tableaux de bord', 'tableaux? de bord|reporting'], ['Tableaux croisés dynamiques', 'tableaux? croises? dynamiques?|tcd|vba'], ['Paie', 'paies?|bulletins? de (paie|salaire)'], ['Budget', 'budgets?|suivi budgetaire']]
     },
     administratif: {
-      nom: 'RH, secrétariat et administratif', indices: 'secretaire|secretariat|assistante? (administrati(f|ve)|de direction|rh)|ressources humaines|recrutement',
+      nom: 'RH et administratif', indices: 'secretaire|secretariat|assistante? (administrati(f|ve)|de direction|rh)|ressources humaines|recrutement',
       offre: "accueil physique et téléphonique, gestion administrative, Pack Office, classement, gestion d'agenda, rédaction de courriers, rigueur, confidentialité",
       competences: [['Accueil', 'accueil (physique|telephonique|du public)|standard telephonique'], ['Gestion administrative', 'gestion administrative|administration du personnel'], ["Gestion d'agenda", "gestion (d'|de l'|des |de )?(agendas?|plannings?)|prises? de rendez-vous"], ['Rédaction de courriers', 'redaction (de|des) (courriers?|comptes? rendus?|rapports?)'], ['Classement et archivage', 'classement|archivage'], ['Saisie de données', 'saisies? (de|des) (donnees|dossiers)'], ['Recrutement', 'recrutements?|sourcing|entretiens? de recrutement'], ['Paie', 'paies?|bulletins? de (paie|salaire)'], ['Droit du travail', 'droit (du travail|social)'], ['Formation du personnel', 'plan de formation|onboarding'], ['Dactylographie', 'dactylographie|frappe rapide'], ['SIRH', 'sirh']]
     },
