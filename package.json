@@ -2,6 +2,7 @@
   "name": "ats-reader",
   "version": "2.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Simulateur de logiciel de tri de CV (ATS), dans le navigateur",
   "scripts": {
     "test": "node --test tests/moteur.test.js",

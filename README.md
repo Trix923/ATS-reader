@@ -94,3 +94,7 @@ Dans `assets/js/dictionnaires.js`, ajoute une entrée à `METIERS` avec son nom,
 C'est une simulation simplifiée. Les vrais ATS (Workday, Taleo, Greenhouse…) ont chacun leurs règles d'extraction et de classement. La détection repose sur des expressions régulières et des dictionnaires (titres de section, compétences, langues) pensés pour des CV en français. Le score sert à repérer ce qu'un robot peut rater, pas à prédire une réponse.
 
 Le bouton « Rédiger mon profil avec Claude » n'apparaît que lorsque la page est ouverte comme artifact dans Claude : il est masqué dans cette version autonome.
+
+## Licence
+
+Projet sous [licence MIT](LICENSE) : tu peux le réutiliser et le modifier en gardant la mention de l'auteur.

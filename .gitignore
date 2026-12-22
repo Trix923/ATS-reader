@@ -2,3 +2,7 @@
 Thumbs.db
 .vscode/
 node_modules/
+
+# CV personnels : ne jamais les envoyer dans ce dépôt public
+*.pdf
+*.docx
