@@ -143,7 +143,9 @@
   const estPdf = f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
   const estWord = f => /\.docx$/i.test(f.name) || /wordprocessingml/.test(f.type);
   const erreur = e => e.message === 'lib' ? "Le lecteur PDF ne s'est pas chargé. Colle le texte à la place."
-    : /password/i.test(e.name + e.message) ? 'Ce PDF est protégé par un mot de passe.' : 'Lecture impossible (' + e.message + ').';
+    : /password/i.test(e.name + e.message) ? 'Ce PDF est protégé par un mot de passe.'
+    : /lecteur Word/.test(e.message) ? "Le lecteur Word ne s'est pas chargé. Colle le texte à la place."
+    : 'Ce fichier est illisible ou abîmé. Exporte-le à nouveau, ou colle le texte à la place.';
 
   function charger(d, message) {
     if (demo) { li = null; demo = false; $('listatus').textContent = ''; }
@@ -154,6 +156,7 @@
   function chargerExemple(nom, defiler = true) {
     doc = ATS.depuisTexte(ATS.EXEMPLES[nom].cv); li = ATS.depuisTexte(ATS.EXEMPLES[nom].linkedin);
     demo = true; toile = false; $('preset').value = 'auto'; clesModifiees = false;
+    $('status').textContent = defiler ? 'Exemple fictif affiché.' : '';
     $('listatus').textContent = "Profil fictif de l'exemple."; afficher();
     if (defiler) $('analyse').scrollIntoView();
   }

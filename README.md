@@ -4,6 +4,8 @@ Simulateur de logiciel de tri de CV (ATS). Dépose ton CV et vois ce qu'un robot
 
 Tout est analysé dans le navigateur : aucun fichier n'est envoyé à un serveur.
 
+**Version bêta (v0.1.0-beta)** : [essayer ATS Reader](https://trix923.github.io/ATS-reader/) · [signaler un bug](https://github.com/Trix923/ATS-reader/issues/new) (sans joindre ton CV : les issues sont publiques)
+
 ## Fonctionnalités
 
 - **Lecture du CV** en PDF (pdf.js) ou en Word `.docx` (mammoth), ou par simple copier-coller du texte.
@@ -81,6 +83,10 @@ Sans formation, expérience ni projet lisible, la note est limitée à 40. Ces p
 ## Ajouter un métier
 
 Dans `assets/js/dictionnaires.js`, ajoute une entrée à `METIERS` avec son nom, ses mots indices, une liste type de mots-clés et ses compétences. Il apparaît tout seul dans la liste des domaines.
+
+## Changer de version
+
+Le numéro est écrit à trois endroits : le bas de page de `index.html`, `package.json` et la ligne « Version bêta » de ce README.
 
 ## Technologies
 
